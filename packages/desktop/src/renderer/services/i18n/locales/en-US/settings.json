@@ -344,6 +344,8 @@
   "modelProvider": "Model Provider",
   "platformName": "Platform Name",
   "modelName": "Model Name",
+  "supportsImageInput": "Supports image input",
+  "supportsImageInputHint": "Enable if models from this provider can process images.",
   "baseUrl": "base url",
   "apiEndpoint": "API Endpoint",
   "baseUrlResetToDefault": "Reset to default",

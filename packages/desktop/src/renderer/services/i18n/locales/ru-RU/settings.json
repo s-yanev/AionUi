@@ -1266,5 +1266,7 @@
     }
   },
   "providerIdConflict": "Provider ID уже существует. Повторите попытку.",
-  "autoInjectedSkillsHint": "Автоматически загружаются в каждый диалог — включать не нужно; агент сам решает, когда их использовать."
+  "autoInjectedSkillsHint": "Автоматически загружаются в каждый диалог — включать не нужно; агент сам решает, когда их использовать.",
+  "supportsImageInput": "Supports image input",
+  "supportsImageInputHint": "Enable if models from this provider can process images."
 }

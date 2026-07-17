@@ -1,6 +1,6 @@
-import type { IProvider } from '@/common/config/storage';
+import type { IProvider, ModelCapability } from '@/common/config/storage';
 import ModalHOC from '@/renderer/utils/ui/ModalHOC';
-import { Form, Input, Message, Select, Tag } from '@arco-design/web-react';
+import { Form, Input, Message, Select, Switch, Tag } from '@arco-design/web-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import AionModal from '@/renderer/components/base/AionModal';
@@ -136,6 +136,7 @@ const EditModeModal = ModalHOC<{ data?: IProvider; onChange(data: IProvider): vo
           bedrockAccessKeyId: data.bedrock_config?.access_key_id || '',
           bedrockSecretAccessKey: data.bedrock_config?.secret_access_key || '',
           bedrockProfile: data.bedrock_config?.profile || '',
+          supportsVision: data.capabilities?.some((cap) => cap.type === 'vision') ?? false,
         });
       }
     }, [data, form]);
@@ -156,6 +157,13 @@ const EditModeModal = ModalHOC<{ data?: IProvider; onChange(data: IProvider): vo
               // Ensure models is always an array
               models: Array.isArray(values.model) ? values.model : [values.model],
             };
+
+            // Build capabilities array preserving non-vision entries and toggling vision.
+            const existingCapabilities: ModelCapability[] = data?.capabilities ?? [];
+            const otherCapabilities = existingCapabilities.filter((cap) => cap.type !== 'vision');
+            updatedProvider.capabilities = values.supportsVision
+              ? [...otherCapabilities, { type: 'vision' }]
+              : otherCapabilities;
 
             // Add Bedrock configuration if platform is Bedrock
             if (isBedrock) {
@@ -303,6 +311,16 @@ const EditModeModal = ModalHOC<{ data?: IProvider; onChange(data: IProvider): vo
               extra={t('settings.bedrock.profileHint')}
             >
               <Input placeholder='default' />
+            </Form.Item>
+
+            <Form.Item
+              label={t('settings.supportsImageInput', { defaultValue: 'Supports image input' })}
+              field='supportsVision'
+              extra={t('settings.supportsImageInputHint', {
+                defaultValue: 'Enable if models from this provider can process images.',
+              })}
+            >
+              <Switch />
             </Form.Item>
 
             {/* Model Selection */}

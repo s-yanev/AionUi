@@ -358,6 +358,10 @@ const AddPlatformModal = ModalHOC<{
           is_full_url: isFullUrl,
         };
 
+        if (values.supportsVision) {
+          provider.capabilities = [{ type: 'text' }, { type: 'vision' }];
+        }
+
         // Add Bedrock configuration if platform is Bedrock
         if (isBedrock) {
           provider.bedrock_config = {
@@ -606,6 +610,18 @@ const AddPlatformModal = ModalHOC<{
             extra={t('settings.bedrock.profileHint')}
           >
             <Input placeholder='default' />
+          </Form.Item>
+
+          {/* 图像输入能力 / Image input capability */}
+          <Form.Item
+            label={t('settings.supportsImageInput', { defaultValue: 'Supports image input' })}
+            field='supportsVision'
+            initialValue={false}
+            extra={t('settings.supportsImageInputHint', {
+              defaultValue: 'Enable if models from this provider can process images.',
+            })}
+          >
+            <Switch />
           </Form.Item>
 
           {/* 模型选择 / Model Selection */}
